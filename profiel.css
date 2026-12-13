@@ -95,6 +95,7 @@ section {
 }
 
 .project-card {
+  height: 100%; /* all cards in a row get the same height */
   background-color: var(--primary);
   border: 2px solid var(--accent);
   transition: transform 0.3s ease;
@@ -105,10 +106,19 @@ section {
 }
 
 .project-card .card-body {
+  display: flex;
+  flex-direction: column;
   color: var(--text-light);
 }
 
+/* push the buttons to the bottom of every card */
+.project-card .card-body > .d-flex {
+  margin-top: auto;
+}
+
+/* never let flexbox shrink the screenshot */
 .project-img {
+  flex-shrink: 0;
   height: 160px;
   object-fit: cover;
 }
